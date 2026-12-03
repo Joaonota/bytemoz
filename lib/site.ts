@@ -175,6 +175,15 @@ export const PROJECTS: Project[] = [
     href: "https://www.clickcreatorsagency.com/",
     tags: ["Website", "Bilingue PT/EN", "Portfólio", "Modo claro/escuro"],
   },
+  {
+    title: "COMSERV",
+    category: "Website institucional",
+    summary:
+      "Website para uma empresa da Beira que presta serviços de jardinagem, limpeza profissional, fumigação, manutenção de ar condicionado e fornecimento de bens. Apresenta a empresa e os serviços em detalhe, com galeria de trabalhos organizada por área e contacto direto por WhatsApp, chamada ou email.",
+    image: "/images/projetos/comserv.jpg",
+    href: "https://comservlda.co.mz/",
+    tags: ["Website", "Galeria por serviço", "Contacto por WhatsApp", "Área reservada"],
+  },
 ];
 
 export const PROJECT_TYPES = [

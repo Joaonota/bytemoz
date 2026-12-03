@@ -3,45 +3,6 @@ import { ArrowUpRight } from "lucide-react";
 import { PROJECTS, type Project } from "@/lib/site";
 import { SectionHeader } from "../SectionHeader";
 
-function ProjectCard({ p, i }: { p: Project; i: number }) {
-  const inner = (
-    <>
-      <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-line bg-sunken">
-        {p.image && (
-          <Image
-            src={p.image}
-            alt={`Projeto ${p.title}`}
-            fill
-            sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-            className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-          />
-        )}
-      </div>
-      <div className="mt-5 flex items-start justify-between gap-4">
-        <div>
-          <p className="font-mono text-xs uppercase tracking-[0.14em] text-subtle">{p.category}</p>
-          <h3 className="mt-2 text-lg font-semibold text-fg">{p.title}</h3>
-          <p className="mt-2 text-sm leading-relaxed text-muted">{p.summary}</p>
-        </div>
-        {p.href && (
-          <ArrowUpRight className="size-5 shrink-0 text-subtle transition-colors group-hover:text-brand-ink" aria-hidden="true" />
-        )}
-      </div>
-    </>
-  );
-  return (
-    <li data-reveal style={{ ["--d" as string]: `${(i % 3) * 80}ms` }} className="group">
-      {p.href ? (
-        <a href={p.href} target="_blank" rel="noopener noreferrer" className="block">
-          {inner}
-        </a>
-      ) : (
-        inner
-      )}
-    </li>
-  );
-}
-
 /** Estrutura apresentada enquanto não existem projetos publicados. */
 function EmptyShowcase() {
   return (
@@ -68,17 +29,20 @@ function EmptyShowcase() {
   );
 }
 
-/** Primeiro projeto da lista, apresentado em destaque. */
-function FeaturedProject({ p }: { p: Project }) {
+/** Projeto apresentado em destaque; em linhas alternadas a imagem troca de lado. */
+function FeaturedProject({ p, reverse = false }: { p: Project; reverse?: boolean }) {
   return (
-    <article data-reveal className="group mt-16 grid gap-8 lg:grid-cols-[1.45fr_1fr] lg:items-center lg:gap-14">
+    <article
+      data-reveal
+      className={`group grid gap-8 lg:items-center lg:gap-14 ${reverse ? "lg:grid-cols-[1fr_1.45fr]" : "lg:grid-cols-[1.45fr_1fr]"}`}
+    >
       <a
         href={p.href}
         target="_blank"
         rel="noopener noreferrer"
         tabIndex={-1}
         aria-hidden="true"
-        className="block overflow-hidden rounded-2xl border border-line bg-elev"
+        className={`block overflow-hidden rounded-2xl border border-line bg-elev ${reverse ? "lg:order-2" : ""}`}
       >
         <div className="flex items-center gap-1.5 border-b border-line px-4 py-3">
           <span className="size-2 rounded-full bg-line-strong" />
@@ -127,7 +91,6 @@ function FeaturedProject({ p }: { p: Project }) {
 }
 
 export function Projects() {
-  const [featured, ...rest] = PROJECTS;
   return (
     <section id="projetos" aria-labelledby="projetos-titulo" className="border-t border-line py-24 md:py-32">
       <div className="container-x">
@@ -137,17 +100,14 @@ export function Projects() {
           title="Projetos realizados."
           lead="Trabalho desenvolvido pela ByteMoz para os seus clientes."
         />
-        {featured ? (
-          <>
-            <FeaturedProject p={featured} />
-            {rest.length > 0 && (
-              <ul className="mt-20 grid gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
-                {rest.map((p, i) => (
-                  <ProjectCard key={p.title} p={p} i={i} />
-                ))}
-              </ul>
-            )}
-          </>
+        {PROJECTS.length > 0 ? (
+          <ul className="mt-16 divide-y divide-line">
+            {PROJECTS.map((p, i) => (
+              <li key={p.title} className="py-14 first:pt-0 last:pb-0 lg:py-20">
+                <FeaturedProject p={p} reverse={i % 2 === 1} />
+              </li>
+            ))}
+          </ul>
         ) : (
           <EmptyShowcase />
         )}
