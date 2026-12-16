@@ -1,4 +1,5 @@
-import { ArrowRight, Plus } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, ArrowUpRight, Plus } from "lucide-react";
 import { PRODUCTS, type Product } from "@/lib/site";
 import { SectionHeader } from "../SectionHeader";
 
@@ -54,9 +55,33 @@ function InterfaceSketch({ modules }: { modules: string[] }) {
   );
 }
 
-function ProductCard({ p }: { p: Product }) {
+/** Captura real do produto dentro de uma moldura de browser. */
+function ProductShot({ p }: { p: Product }) {
   return (
-    <article data-reveal className="card grid gap-10 p-7 md:p-10 lg:col-span-2 lg:grid-cols-2 lg:items-center">
+    <div aria-hidden="true" className="overflow-hidden rounded-xl border border-line bg-bg">
+      <div className="flex items-center gap-1.5 border-b border-line px-4 py-3">
+        <span className="size-2 rounded-full bg-line-strong" />
+        <span className="size-2 rounded-full bg-line-strong" />
+        <span className="size-2 rounded-full bg-line-strong" />
+        <span className="ml-3 truncate font-mono text-[11px] text-subtle">
+          {p.href.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
+        </span>
+      </div>
+      <div className="relative aspect-[16/10]">
+        <Image src={p.image!} alt="" fill sizes="(min-width: 1024px) 560px, 100vw" className="object-cover object-top" />
+      </div>
+    </div>
+  );
+}
+
+function ProductCard({ p, i }: { p: Product; i: number }) {
+  const external = /^https?:\/\//.test(p.href);
+  return (
+    <article
+      data-reveal
+      style={{ ["--d" as string]: `${i * 80}ms` }}
+      className="card grid gap-10 p-7 md:p-10 lg:grid-cols-2 lg:items-center lg:gap-14"
+    >
       <div>
         <p className="font-mono text-xs uppercase tracking-[0.16em] text-accent">{p.category}</p>
         <h3 className="mt-4 text-3xl font-bold tracking-[-0.03em] text-fg">{p.name}</h3>
@@ -69,12 +94,16 @@ function ProductCard({ p }: { p: Product }) {
             </li>
           ))}
         </ul>
-        <a href={p.href} className="btn btn-primary mt-9" aria-label={`Conhecer solução ${p.name}`}>
-          Conhecer solução
-          <ArrowRight className="arrow size-4" />
+        <a
+          href={p.href}
+          {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+          className="btn btn-primary mt-9"
+        >
+          Conhecer solução<span className="sr-only"> {p.name}{external ? " (abre num novo separador)" : ""}</span>
+          {external ? <ArrowUpRight className="size-4" aria-hidden="true" /> : <ArrowRight className="arrow size-4" aria-hidden="true" />}
         </a>
       </div>
-      <InterfaceSketch modules={p.features} />
+      {p.image ? <ProductShot p={p} /> : <InterfaceSketch modules={p.features} />}
     </article>
   );
 }
@@ -90,33 +119,31 @@ export function Products() {
           lead="Além de projetos à medida, criamos produtos próprios que resolvem necessidades comuns às empresas moçambicanas."
         />
 
-        <div className="mt-16 grid gap-4 lg:grid-cols-3">
-          {PRODUCTS.map((p) => (
-            <ProductCard key={p.name} p={p} />
+        <div className="mt-16 grid gap-4">
+          {PRODUCTS.map((p, i) => (
+            <ProductCard key={p.name} p={p} i={i} />
           ))}
 
           <article
             data-reveal
-            style={{ ["--d" as string]: "120ms" }}
-            className="flex flex-col justify-between rounded-2xl border border-dashed border-line-strong p-7 md:p-10"
+            className="flex flex-col gap-5 rounded-2xl border border-dashed border-line-strong p-7 sm:flex-row sm:items-center md:px-10"
           >
-            <span className="grid size-11 place-items-center rounded-xl border border-dashed border-line-strong text-subtle">
+            <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-dashed border-line-strong text-subtle">
               <Plus className="size-5" strokeWidth={1.8} aria-hidden="true" />
             </span>
-            <div className="mt-10">
-              <h3 className="text-lg font-semibold text-fg">Novas soluções</h3>
-              <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted">
-                Este espaço irá reunir as próximas plataformas da ByteMoz. Tem uma necessidade que poderia tornar-se um
-                produto? Gostaríamos de a conhecer.
+            <div className="flex-1">
+              <h3 className="font-semibold text-fg">Novas soluções</h3>
+              <p className="mt-1 text-[0.9375rem] leading-relaxed text-muted">
+                Tem uma necessidade que poderia tornar-se um produto? Gostaríamos de a conhecer.
               </p>
-              <a
-                href="#contacto"
-                className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-ink hover:underline"
-              >
-                Partilhar uma ideia
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </a>
             </div>
+            <a
+              href="#contacto"
+              className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-brand-ink hover:underline"
+            >
+              Partilhar uma ideia
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </a>
           </article>
         </div>
       </div>

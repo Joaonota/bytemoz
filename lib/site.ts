@@ -140,11 +140,29 @@ export type Product = {
   category: string;
   desc: string;
   features: string[];
-  href: string;
+  href: string; // link externo (https://…) abre num novo separador
+  image?: string; // captura real do produto; sem imagem é usada uma ilustração
 };
 
 // Produtos e plataformas da ByteMoz.
 export const PRODUCTS: Product[] = [
+  {
+    name: "ByteCred",
+    category: "Gestão de microcrédito",
+    desc: "Sistema que reúne clientes, contratos, prestações, pagamentos, atrasos e relatórios num só lugar, para que instituições de microcrédito, operadores de crédito, cooperativas e pequenos financiadores controlem todo o ciclo do crédito.",
+    features: [
+      "Clientes e documentos",
+      "Simulação de crédito",
+      "Contratos e desembolso",
+      "Plano de pagamentos",
+      "Controlo de atrasos e mora",
+      "Relatórios para o Banco de Moçambique",
+      "Perfis e auditoria",
+      "Notificações por SMS",
+    ],
+    href: "https://bytecred.bytemoz.com/",
+    image: "/images/produtos/bytecred.jpg",
+  },
   {
     name: "ByteMoz ERP",
     category: "Gestão empresarial",
@@ -194,6 +212,7 @@ export const PROJECT_TYPES = [
   "Desenvolvimento de software",
   "Website ou solução digital",
   "Consultoria tecnológica",
+  "ByteCred",
   "ByteMoz ERP",
   "Outro",
 ];
